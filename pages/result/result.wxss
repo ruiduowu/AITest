@@ -1,0 +1,258 @@
+page {
+  background: linear-gradient(175deg, #080C18 0%, #0D1B2A 50%, #12082A 100%);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 32rpx 60rpx;
+  position: relative;
+}
+
+.scan-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.5), transparent);
+  animation: scan 4s linear infinite;
+  z-index: 50;
+}
+
+@keyframes scan {
+  0%   { top: -2%; }
+  100% { top: 102%; }
+}
+
+/* 得分区域 */
+.score-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 24rpx 0 32rpx;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: rgba(0, 240, 255, 0.4);
+  letter-spacing: 6rpx;
+  margin-bottom: 24rpx;
+}
+
+.score-ring {
+  width: 240rpx;
+  height: 240rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(0, 240, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 40rpx rgba(0, 240, 255, 0.2), 0 0 80rpx rgba(184, 41, 221, 0.1), inset 0 0 40rpx rgba(0, 240, 255, 0.05);
+  animation: scoreGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes scoreGlow {
+  0%, 100% { box-shadow: 0 0 40rpx rgba(0, 240, 255, 0.2), inset 0 0 40rpx rgba(0, 240, 255, 0.05); }
+  50%      { box-shadow: 0 0 60rpx rgba(0, 240, 255, 0.35), 0 0 100rpx rgba(184, 41, 221, 0.15), inset 0 0 50rpx rgba(0, 240, 255, 0.08); }
+}
+
+.score-num {
+  font-size: 140rpx;
+  font-weight: 900;
+  color: #00F0FF;
+  line-height: 1;
+  text-shadow: 0 0 24rpx rgba(0, 240, 255, 0.5), 0 0 60rpx rgba(0, 240, 255, 0.15);
+}
+
+.score-unit {
+  font-size: 24rpx;
+  color: rgba(224, 232, 255, 0.35);
+  margin-top: 20rpx;
+  letter-spacing: 6rpx;
+}
+
+/* 统计卡片 */
+.stats-card {
+  width: 100%;
+  background: rgba(0, 240, 255, 0.03);
+  border: 1rpx solid rgba(0, 240, 255, 0.12);
+  border-radius: 12rpx;
+  padding: 36rpx 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 28rpx;
+}
+
+.stat-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-val {
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #E0E8FF;
+  line-height: 1.2;
+}
+
+.correct-val {
+  color: #00FF88;
+  text-shadow: 0 0 10rpx rgba(0, 255, 136, 0.3);
+}
+
+.skip-val {
+  color: rgba(224, 232, 255, 0.35);
+}
+
+.time-val {
+  color: #00F0FF;
+  text-shadow: 0 0 10rpx rgba(0, 240, 255, 0.3);
+}
+
+.stat-key {
+  font-size: 20rpx;
+  color: rgba(0, 240, 255, 0.3);
+  margin-top: 8rpx;
+  letter-spacing: 4rpx;
+}
+
+.stat-vline {
+  width: 1rpx;
+  height: 60rpx;
+  background: rgba(0, 240, 255, 0.1);
+}
+
+/* 词语列表 */
+.word-section {
+  width: 100%;
+  margin-bottom: 24rpx;
+}
+
+.word-section-title {
+  font-size: 24rpx;
+  color: rgba(0, 255, 136, 0.5);
+  letter-spacing: 3rpx;
+  margin-bottom: 16rpx;
+}
+
+.word-scroll {
+  height: 260rpx;
+  background: rgba(0, 240, 255, 0.02);
+  border: 1rpx solid rgba(0, 240, 255, 0.08);
+  border-radius: 10rpx;
+}
+
+.word-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 18rpx 28rpx;
+  border-bottom: 1rpx solid rgba(0, 240, 255, 0.05);
+}
+
+.word-cat {
+  padding: 6rpx 20rpx;
+  border: 1rpx solid rgba(184, 41, 221, 0.35);
+  border-radius: 6rpx;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  background: rgba(184, 41, 221, 0.06);
+}
+
+.word-cat-text {
+  font-size: 20rpx;
+  color: #E0B0FF;
+}
+
+.word-name {
+  font-size: 32rpx;
+  color: #E0E8FF;
+  font-weight: 500;
+}
+
+/* 空态 */
+.empty-tip {
+  width: 100%;
+  padding: 44rpx 24rpx;
+  background: rgba(0, 240, 255, 0.02);
+  border: 1rpx solid rgba(0, 240, 255, 0.08);
+  border-radius: 10rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: rgba(0, 240, 255, 0.3);
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+/* 操作按钮 */
+.btn-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 108rpx;
+  background: linear-gradient(135deg, #00F0FF 0%, #B829DD 100%);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  box-shadow: 0 0 24rpx rgba(0, 240, 255, 0.3), 0 0 60rpx rgba(184, 41, 221, 0.15);
+}
+
+.btn-primary text {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 8rpx;
+  text-shadow: 0 0 8rpx rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline {
+  width: 100%;
+  height: 104rpx;
+  border: 1rpx solid rgba(0, 240, 255, 0.25);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.btn-outline text {
+  font-size: 32rpx;
+  color: rgba(0, 240, 255, 0.6);
+  letter-spacing: 6rpx;
+}
+
+.btn-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx;
+}
+
+.btn-text text {
+  font-size: 24rpx;
+  color: rgba(224, 232, 255, 0.2);
+  letter-spacing: 4rpx;
+}

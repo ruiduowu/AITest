@@ -1,0 +1,72 @@
+<!--游戏设置页 - 科幻风格-->
+<view class="page" style="padding-top: {{statusBarHeight}}px">
+
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text class="back-icon">◁</text>
+    </view>
+    <text class="header-title">⟐ 系统配置</text>
+    <view style="width: 80rpx"></view>
+  </view>
+  <view class="header-line"></view>
+
+  <scroll-view class="scroll" scroll-y>
+
+    <!-- 每轮时间 -->
+    <view class="section">
+      <text class="section-title">[TIME_LIMIT] 每轮时间</text>
+      <view class="time-options">
+        <view
+          wx:for="{{timeOptions}}"
+          wx:key="value"
+          class="time-item {{item.active ? 'time-active' : ''}}"
+          bindtap="selectTime"
+          data-idx="{{index}}"
+        >
+          <text class="time-text">{{item.value}}s</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 词语类别 -->
+    <view class="section">
+      <text class="section-title">[DATA_MODULE] 词语类别</text>
+      <view class="chips-wrap">
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="name"
+          class="chip {{item.active ? 'chip-active' : ''}}"
+          bindtap="toggleCategory"
+          data-idx="{{index}}"
+        >
+          <text class="chip-text">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 词语数量 -->
+    <view class="section">
+      <text class="section-title">[BATCH_SIZE] 词语数量</text>
+      <view class="stepper">
+        <view class="stepper-btn" bindtap="decCount">
+          <text class="stepper-icon">−</text>
+        </view>
+        <text class="stepper-val">{{wordCount}}</text>
+        <view class="stepper-btn" bindtap="incCount">
+          <text class="stepper-icon">+</text>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 220rpx"></view>
+  </scroll-view>
+
+  <!-- 底部开始按钮 -->
+  <view class="bottom-area">
+    <view class="btn-start {{canStart ? '' : 'btn-disabled'}}" bindtap="startGame">
+      <text>{{canStart ? '[ 初 始 化 启 动 ]' : '⚠ 请选择数据模块'}}</text>
+    </view>
+  </view>
+
+</view>

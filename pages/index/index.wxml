@@ -1,7 +1,54 @@
-<!--index.wxml-->
-<navigation-bar title="Weixin" back="{{false}}" color="black" background="#FFF"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="container">
-    Weixin
+<!--首页 - 科幻风格-->
+<view class="page" style="padding-top: {{statusBarHeight}}px">
+
+  <!-- 扫描线装饰 -->
+  <view class="scanline"></view>
+
+  <view class="logo-area">
+    <view class="logo-ring">
+      <text class="logo-emoji">🎭</text>
+    </view>
+    <text class="title">疯狂猜词</text>
+    <view class="title-line"></view>
+    <text class="subtitle">[ NEURAL · LINK · PARTY ]</text>
   </view>
-</scroll-view>
+
+  <view class="deco-area">
+    <view class="hex-grid">
+      <text class="hex-item">◇</text>
+      <text class="hex-item bright">◆</text>
+      <text class="hex-item">◇</text>
+    </view>
+  </view>
+
+  <view class="btn-area">
+    <view class="btn-primary" bindtap="startGame">
+      <view class="btn-glow"></view>
+      <text>[ 启 动 游 戏 ]</text>
+    </view>
+    <view class="btn-outline" bindtap="showRules">
+      <text>⟐  游 戏 规 则</text>
+    </view>
+    <text class="version-text">SYS.v1.0 · ONLINE</text>
+  </view>
+
+  <!-- 规则弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideRules">
+    <view class="modal" catchtap="noop">
+      <view class="modal-header-line"></view>
+      <text class="modal-title">◈ 系统协议 ◈</text>
+      <view class="modal-rules">
+        <text class="rule-item">> 指令一：持有者手持设备，屏幕朝外</text>
+        <text class="rule-item">> 指令二：队友通过语言/动作描述词语</text>
+        <text class="rule-item">> 指令三：持有者根据线索进行猜测</text>
+        <text class="rule-item">> 左屏区域 → 确认匹配</text>
+        <text class="rule-item">> 右屏区域 → 跳过当前</text>
+        <text class="rule-item">> 目标：限时内最大化匹配数量</text>
+      </view>
+      <view class="modal-confirm" bindtap="hideRules">
+        <text>[ 协 议 确 认 ]</text>
+      </view>
+    </view>
+  </view>
+
+</view>

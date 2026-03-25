@@ -1,0 +1,65 @@
+<!--结算页 - 科幻风格-->
+<view class="page" style="padding-top: {{statusBarHeight}}px">
+
+  <!-- 顶部扫描线 -->
+  <view class="scan-bar"></view>
+
+  <!-- 得分展示 -->
+  <view class="score-section">
+    <text class="score-label">[ MISSION REPORT ]</text>
+    <view class="score-ring">
+      <text class="score-num">{{result.correct}}</text>
+    </view>
+    <text class="score-unit">WORDS MATCHED</text>
+  </view>
+
+  <!-- 数据统计卡片 -->
+  <view class="stats-card">
+    <view class="stat-col">
+      <text class="stat-val correct-val">{{result.correct}}</text>
+      <text class="stat-key">MATCH</text>
+    </view>
+    <view class="stat-vline"></view>
+    <view class="stat-col">
+      <text class="stat-val skip-val">{{result.skipped}}</text>
+      <text class="stat-key">SKIP</text>
+    </view>
+    <view class="stat-vline"></view>
+    <view class="stat-col">
+      <text class="stat-val time-val">{{result.timeUsed}}s</text>
+      <text class="stat-key">TIME</text>
+    </view>
+  </view>
+
+  <!-- 答对词语列表 -->
+  <view class="word-section" wx:if="{{result.correctWords.length > 0}}">
+    <text class="word-section-title">◆ 匹配记录（{{result.correct}}）</text>
+    <scroll-view class="word-scroll" scroll-y>
+      <view class="word-row" wx:for="{{result.correctWords}}" wx:key="word">
+        <view class="word-cat">
+          <text class="word-cat-text">{{item.category}}</text>
+        </view>
+        <text class="word-name">{{item.word}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 空态提示 -->
+  <view class="empty-tip" wx:if="{{result.correctWords.length == 0}}">
+    <text class="empty-text">[ 本次任务未命中目标，请重新部署 ]</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-area">
+    <view class="btn-primary" bindtap="playAgain">
+      <text>[ 重 新 部 署 ]</text>
+    </view>
+    <view class="btn-outline" bindtap="goSettings">
+      <text>⟐  修改配置</text>
+    </view>
+    <view class="btn-text" bindtap="goHome">
+      <text>返回主控台</text>
+    </view>
+  </view>
+
+</view>

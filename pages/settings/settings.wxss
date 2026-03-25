@@ -1,0 +1,217 @@
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(175deg, #080C18 0%, #0D1B2A 50%, #12082A 100%);
+}
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-icon {
+  font-size: 48rpx;
+  color: #00F0FF;
+  line-height: 1;
+}
+
+.header-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #00F0FF;
+  letter-spacing: 4rpx;
+  text-shadow: 0 0 10rpx rgba(0, 240, 255, 0.3);
+}
+
+.header-line {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.3), transparent);
+  margin: 0 32rpx;
+  flex-shrink: 0;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+/* 卡片区块 - 科幻面板 */
+.section {
+  margin: 28rpx 32rpx 0;
+  background: rgba(0, 240, 255, 0.03);
+  border: 1rpx solid rgba(0, 240, 255, 0.12);
+  border-radius: 12rpx;
+  padding: 36rpx 32rpx;
+  position: relative;
+}
+
+.section-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: rgba(0, 240, 255, 0.55);
+  letter-spacing: 2rpx;
+  margin-bottom: 28rpx;
+}
+
+/* 时间选项 */
+.time-options {
+  display: flex;
+  flex-direction: row;
+}
+
+.time-item {
+  flex: 1;
+  height: 84rpx;
+  border: 1rpx solid rgba(0, 240, 255, 0.15);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  background: rgba(0, 240, 255, 0.02);
+}
+
+.time-item:last-child {
+  margin-right: 0;
+}
+
+.time-active {
+  border-color: #00F0FF;
+  background: rgba(0, 240, 255, 0.12);
+  box-shadow: 0 0 16rpx rgba(0, 240, 255, 0.2), inset 0 0 16rpx rgba(0, 240, 255, 0.05);
+}
+
+.time-text {
+  font-size: 28rpx;
+  color: rgba(224, 232, 255, 0.4);
+}
+
+.time-active .time-text {
+  color: #00F0FF;
+  font-weight: 700;
+  text-shadow: 0 0 8rpx rgba(0, 240, 255, 0.4);
+}
+
+/* 类别标签 */
+.chips-wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 16rpx 36rpx;
+  border: 1rpx solid rgba(0, 240, 255, 0.15);
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  background: rgba(0, 240, 255, 0.02);
+}
+
+.chip-active {
+  border-color: #B829DD;
+  background: rgba(184, 41, 221, 0.2);
+  box-shadow: 0 0 16rpx rgba(184, 41, 221, 0.25);
+}
+
+.chip-text {
+  font-size: 28rpx;
+  color: rgba(224, 232, 255, 0.45);
+}
+
+.chip-active .chip-text {
+  color: #E0B0FF;
+  font-weight: 700;
+  text-shadow: 0 0 8rpx rgba(184, 41, 221, 0.4);
+}
+
+/* 步进器 */
+.stepper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepper-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border: 1rpx solid rgba(0, 240, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 240, 255, 0.04);
+}
+
+.stepper-icon {
+  font-size: 44rpx;
+  color: #00F0FF;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.stepper-val {
+  font-size: 72rpx;
+  font-weight: 800;
+  color: #00F0FF;
+  min-width: 140rpx;
+  text-align: center;
+  text-shadow: 0 0 16rpx rgba(0, 240, 255, 0.35);
+}
+
+/* 底部按钮 */
+.bottom-area {
+  padding: 20rpx 32rpx 60rpx;
+  flex-shrink: 0;
+}
+
+.btn-start {
+  width: 100%;
+  height: 108rpx;
+  background: linear-gradient(135deg, #00F0FF 0%, #B829DD 100%);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24rpx rgba(0, 240, 255, 0.3), 0 0 60rpx rgba(184, 41, 221, 0.15);
+}
+
+.btn-start text {
+  font-size: 34rpx;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 6rpx;
+  text-shadow: 0 0 8rpx rgba(255, 255, 255, 0.3);
+}
+
+.btn-disabled {
+  background: rgba(224, 232, 255, 0.06);
+  box-shadow: none;
+}
+
+.btn-disabled text {
+  color: rgba(224, 232, 255, 0.25);
+  font-size: 28rpx;
+  text-shadow: none;
+}

@@ -1,0 +1,108 @@
+page {
+  height: 100vh;
+  background: #080C18;
+}
+
+.page {
+  height: 100vh;
+  background: radial-gradient(ellipse at center, #0D1B2A 0%, #080C18 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, transparent, #00F0FF, transparent);
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0%   { top: -2%; }
+  100% { top: 102%; }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tip-top {
+  font-size: 30rpx;
+  color: rgba(0, 240, 255, 0.65);
+  font-weight: 500;
+  letter-spacing: 6rpx;
+  line-height: 2;
+}
+
+.count-ring {
+  width: 320rpx;
+  height: 320rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 56rpx 0;
+  position: relative;
+}
+
+.ring-outer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  border: 3rpx solid rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 40rpx rgba(0, 240, 255, 0.2), inset 0 0 40rpx rgba(0, 240, 255, 0.05);
+  animation: ringRotate 3s linear infinite;
+}
+
+@keyframes ringRotate {
+  0%   { transform: rotate(0deg);   border-color: rgba(0, 240, 255, 0.3); }
+  50%  { border-color: rgba(184, 41, 221, 0.4); box-shadow: 0 0 40rpx rgba(184, 41, 221, 0.25), inset 0 0 40rpx rgba(184, 41, 221, 0.05); }
+  100% { transform: rotate(360deg); border-color: rgba(0, 240, 255, 0.3); }
+}
+
+.count {
+  font-size: 200rpx;
+  font-weight: 900;
+  color: #00F0FF;
+  line-height: 1;
+  text-shadow: 0 0 30rpx rgba(0, 240, 255, 0.6), 0 0 80rpx rgba(0, 240, 255, 0.2);
+  animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 2;
+}
+
+.count-go {
+  font-size: 100rpx;
+  letter-spacing: 8rpx;
+  color: #B829DD;
+  text-shadow: 0 0 30rpx rgba(184, 41, 221, 0.6), 0 0 80rpx rgba(184, 41, 221, 0.2);
+  animation: pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.4); opacity: 0.2; }
+  70%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+.tip-bottom {
+  font-size: 24rpx;
+  color: rgba(0, 240, 255, 0.3);
+  letter-spacing: 4rpx;
+  animation: blinker 1.2s ease-in-out infinite;
+}
+
+@keyframes blinker {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.8; }
+}

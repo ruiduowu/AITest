@@ -1,0 +1,67 @@
+<!--游戏进行页 - 科幻风格-->
+<view class="page">
+
+  <view class="content-layer">
+
+    <!-- 顶部状态栏 -->
+    <view class="status-bar" style="padding-top: {{statusBarHeight}}px">
+      <view class="stat-left">
+        <text class="stat-icon correct-icon">◆</text>
+        <text class="stat-num correct-num">{{correctCount}}</text>
+      </view>
+      <view class="timer-wrap">
+        <view class="timer-ring {{timeLeft <= 10 ? 'timer-danger-ring' : ''}}">
+          <text class="timer-num {{timeLeft <= 10 ? 'timer-danger' : ''}}">{{timeLeft}}</text>
+        </view>
+      </view>
+      <view class="stat-right">
+        <text class="stat-num skip-num">{{skipCount}}</text>
+        <text class="stat-icon skip-icon">◇</text>
+      </view>
+    </view>
+
+    <view class="divider-line"></view>
+
+    <!-- 词语展示区 -->
+    <view class="word-area">
+      <view class="category-tag">
+        <text class="category-text">{{currentCategory}}</text>
+      </view>
+      <text class="word-text">{{currentWord}}</text>
+      <text class="progress-text">ENTRY {{wordIndex + 1}} / {{totalWords}}</text>
+    </view>
+
+    <!-- 底部操作提示栏 -->
+    <view class="hint-bar">
+      <view class="hint-side hint-left-side">
+        <text class="hint-icon-correct">◆</text>
+        <text class="hint-label">MATCH</text>
+      </view>
+      <view class="hint-divider"></view>
+      <view class="hint-side hint-right-side">
+        <text class="hint-label">SKIP</text>
+        <text class="hint-icon-skip">▷</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- 点击操作层 -->
+  <view class="tap-overlay">
+    <view class="tap-half tap-left" bindtap="onCorrect"></view>
+    <view class="tap-half tap-right" bindtap="onSkip"></view>
+  </view>
+
+  <!-- 答对反馈层 -->
+  <view class="feedback feedback-correct" wx:if="{{feedback == 'correct'}}">
+    <text class="feedback-icon">◆</text>
+    <text class="feedback-label">MATCHED!</text>
+  </view>
+
+  <!-- 跳过反馈层 -->
+  <view class="feedback feedback-skip" wx:if="{{feedback == 'skip'}}">
+    <text class="feedback-icon">▷▷</text>
+    <text class="feedback-label">SKIPPED</text>
+  </view>
+
+</view>
